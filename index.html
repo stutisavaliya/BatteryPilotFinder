@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battery pilot finder</title>
+<meta name="description" content="Which Indian battery plant should an inspection startup approach first, and what could better inspection save it? An interactive model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="band top">
+  <h1>Which battery plant should an inspection startup approach first?</h1>
+</header>
+<main>
+<section class="band hero">
+  <div class="result">
+    <label for="company">Plant</label>
+    <select id="company"></select>
+    <p class="cap">Possible net saving a year</p>
+    <p class="big" id="net"></p>
+    <dl id="facts"></dl>
+  </div>
+  <div class="inputs"><div class="bar"><h2>Try your own numbers</h2><button id="reset">Reset</button></div><div id="inputs"></div><p id="msg" role="status"></p></div>
+</section>
+<section class="band"><h2>What to do</h2><dl class="decide" id="decide"></dl></section>
+<section class="band two">
+  <div><h2>Who to call first</h2><p class="sub">Score out of 100 for readiness, size, distance from Ahmedabad and reliable information. Select a plant to see its numbers.</p><div id="rank"></div></div>
+  <div><h2>When to sell</h2><p class="sub" id="yearsNote"></p><div class="chart" id="years"></div></div>
+</section>
+<section class="band"><details><summary>How this is worked out, and sources</summary>
+  <p>Saving = cost of scrap avoided, minus good material wrongly rejected, minus running costs. Scrap rates are published averages, mostly European. One scrap point at a 40 GWh plant comes to about €10 million a year, matching Fraunhofer's published figure.</p>
+  <p>My fixed assumptions: 60% plant output, ₹5,500 per kWh cell price, 70% of value recovered from scrap, 40% of scrap starting in the electrodes, two inspection systems for every 8.5 GWh, and running costs of 15% of price a year. Score weights: readiness 40, size 25, evidence 20, distance 15. Readiness and evidence are my own ratings.</p>
+  <ul id="sources"></ul></details></section>
+</main>
+<footer class="band"><p>Built by Stuti Savaliya, L.D. College of Engineering, Ahmedabad. Independent student study using public information as of December 2026. All savings are estimates.</p></footer>
+<script src="data.js?v=3"></script><script src="model.js?v=3"></script><script src="app.js?v=3"></script>
+</body>
+</html>
